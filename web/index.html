@@ -1,90 +1,99 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FactorIA Terminal · Simulador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root[data-theme="light"]{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#86868b;--line:#e2e2e6;--hair:#f0f0f2;--blue:#0071e3;--up:#2ea043;--down:#e0442e;--amber:#ff9f0a;--violet:#bf5af2;--navon:#e8edf7;--soft:#fafafc;--grid:#e3e9f2;--chip:#ebf5ff;--rise:#e6f9ee;--fall:#ffe9e7;--info:#eef6ff;--infobd:#cfe3ff;--infoink:#0057a3}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989e;--line:#2c2c2e;--hair:#232327;--blue:#0a84ff;--up:#30d158;--down:#ff453a;--amber:#ff9f0a;--violet:#bf5af2;--navon:#1f2a3d;--soft:#26262a;--grid:#2c3450;--chip:#12233a;--rise:#12301d;--fall:#38120e;--info:#0d1d30;--infobd:#1b3a5f;--infoink:#6eb0ff}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--ink);transition:.25s}
-.wrap{max-width:1120px;margin:0 auto}
-.top{position:sticky;top:0;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:50}
-.top .wrap{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.brand{font-weight:700;font-size:1.12rem}.brand span{color:var(--blue)}
-.nav{display:flex;gap:3px;flex-wrap:wrap}
-.nav button{background:none;border:none;color:var(--mut);font-size:.9rem;padding:7px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
-.nav button.on{background:var(--navon);color:var(--blue);font-weight:600}
+:root[data-theme="dark"]{--bg:#08090a;--card:#0f1011;--ink:#f7f8f8;--ink2:#d0d6e0;--mut:#8a8f98;--line:rgba(255,255,255,.07);--hair:rgba(255,255,255,.04);--blue:#7170ff;--acc:#5e6ad2;--up:#10b981;--down:#e5484d;--amber:#c9a227;--violet:#828fff;--navon:rgba(255,255,255,.06);--soft:rgba(255,255,255,.03);--grid:rgba(255,255,255,.08);--chip:rgba(255,255,255,.04);--rise:rgba(16,185,129,.1);--fall:rgba(229,72,77,.1);--info:rgba(94,106,210,.1);--infobd:rgba(113,112,255,.25);--infoink:#c3c8ff;--hov:rgba(255,255,255,.05)}
+:root[data-theme="light"]{--bg:#f7f8f8;--card:#fff;--ink:#0f1011;--ink2:#3c4149;--mut:#6b6f76;--line:rgba(0,0,0,.08);--hair:rgba(0,0,0,.04);--blue:#5e6ad2;--acc:#5e6ad2;--up:#059669;--down:#d1383d;--amber:#a6820f;--violet:#5e6ad2;--navon:rgba(0,0,0,.06);--soft:rgba(0,0,0,.025);--grid:rgba(0,0,0,.1);--chip:rgba(0,0,0,.04);--rise:rgba(5,150,105,.1);--fall:rgba(209,56,61,.1);--info:rgba(94,106,210,.08);--infobd:rgba(94,106,210,.25);--infoink:#3b45a8;--hov:rgba(0,0,0,.05)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv01","ss03"}
+body{background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:50}
+.top .wrap{display:flex;align-items:center;gap:20px;height:48px}
+.brand{font-weight:590;font-size:13px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--acc)}
+.brand span{color:var(--mut);font-weight:400}
+.nav{display:flex;gap:2px}
+.nav button{background:none;border:none;color:var(--mut);font-size:13px;font-weight:510;padding:5px 10px;border-radius:6px;cursor:pointer}
+.nav button:hover{background:var(--hov);color:var(--ink)}
+.nav button.on{background:var(--navon);color:var(--ink)}
 .spacer{flex:1}
-.theme{display:flex;gap:3px;background:var(--hair);border:1px solid var(--line);border-radius:999px;padding:3px}
-.theme button{border:none;background:none;width:34px;height:30px;border-radius:999px;cursor:pointer;font-size:1rem}
-.theme button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.pan{padding:24px 0 34px}
+.theme{display:flex;gap:2px;border:1px solid var(--line);border-radius:6px;padding:2px}
+.theme button{border:none;background:none;width:26px;height:22px;border-radius:4px;cursor:pointer;font-size:12px;filter:grayscale(1);opacity:.6}
+.theme button.on{background:var(--navon);opacity:1}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:510;font-size:11px}
+.pan{padding:24px 20px 34px}
 .screen{display:none}.screen.on{display:block}
-.path{color:var(--mut);font-size:.82rem;margin-bottom:6px}
-h1{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:6px}
-.sub{color:var(--mut);font-size:.88rem;margin-bottom:16px;line-height:1.5}
-.live{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.live .chip{background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:.78rem}
-.live b{color:var(--blue)}
-.banner{background:var(--info);border:1px solid var(--infobd);color:var(--infoink);border-radius:12px;padding:10px 14px;font-size:.82rem;margin-bottom:16px;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.path{color:var(--mut);font-size:11px;font-family:"JetBrains Mono",monospace;margin-bottom:6px}
+h1{font-size:20px;font-weight:590;letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:16px;max-width:760px}
+.live{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.live .chip{background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:6px;font-size:11px;color:var(--mut);font-family:"JetBrains Mono",monospace}
+.live b{color:var(--ink);font-weight:510}
+.banner{background:var(--info);border:1px solid var(--infobd);color:var(--infoink);border-radius:6px;padding:9px 12px;font-size:12.5px;margin-bottom:14px;line-height:1.55}
+.banner b{font-weight:590;font-family:"JetBrains Mono",monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
 .card.wide{grid-column:1/-1}
-.card h2{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;font-weight:700}
+.card h2{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;font-weight:510}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-.fld{display:flex;flex-direction:column;gap:3px;font-size:.72rem;color:var(--mut);font-weight:600}
-.fld input,.fld select{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font-size:.85rem}
-.fld input:focus,.fld select:focus{outline:none;border-color:var(--blue)}
-.btn{border:none;border-radius:11px;padding:10px 16px;font-weight:600;font-size:.88rem;cursor:pointer;font-family:inherit}
-.btn-p{background:linear-gradient(135deg,var(--blue),#0058c9);color:#fff}
-.btn-g{background:linear-gradient(135deg,var(--violet),#4f46e5);color:#fff}
-.btn:hover{filter:brightness(1.1)}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
-.metric{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.metric .k{font-size:.62rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
-.metric .v{font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mut);font-weight:510}
+.fld input,.fld select{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 9px;font-size:12.5px;font-family:"JetBrains Mono",monospace;min-width:90px}
+.fld select{font-family:Inter,sans-serif}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,112,255,.15)}
+.btn{border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-weight:510;font-size:12.5px;cursor:pointer;color:var(--ink);background:var(--soft)}
+.btn:hover{background:var(--hov)}
+.btn-p,.btn-g{background:var(--acc);border-color:transparent;color:#fff}
+.btn-p:hover,.btn-g:hover{background:#6872e0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:1px;margin-top:12px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.metric{background:var(--card);padding:8px 10px}
+.metric .k{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.metric .v{font-size:16px;font-weight:510;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;margin-top:8px}
-th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);font-size:.8rem}
-th{color:var(--mut);text-transform:uppercase;font-size:.66rem;letter-spacing:.04em}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--mut);text-transform:uppercase;font-size:10px;letter-spacing:.05em;font-weight:510}
+tbody tr:hover{background:var(--hov)}
+td.num,th.num{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 .best{background:var(--rise)}
-.svgbox{width:100%;height:230px}
-.spinner{display:none;text-align:center;padding:14px;color:var(--mut);font-size:.85rem}
+.svgbox{width:100%;height:230px;margin-top:10px}
+.spinner{display:none;padding:10px 0;color:var(--mut);font-size:12px}
 .spinner.show{display:block}
+.spinner.show::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border:1.5px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
 .up{color:var(--up)}.down{color:var(--down)}
-.agst{display:flex;gap:7px;flex-wrap:wrap;font-size:.72rem}
-.agst .ag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--mut)}
-.agst .ag b{color:var(--ink)}
-.agst .yes{background:var(--rise);color:var(--up);border-color:transparent}
-.agst .no{background:var(--fall);color:var(--down);border-color:transparent}
-.foot{color:var(--mut);font-size:.74rem;text-align:center;margin:16px 0 8px;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
-/* modulo visual Alpha (portado del mockup) */
-.avis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:16px}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
-.vcard h3{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
-.vstat{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;color:var(--mut);margin:4px 0}
-.vstat b{color:var(--ink);font-variant-numeric:tabular-nums}
+.agst{display:flex;gap:6px;flex-wrap:wrap;font-size:11px}
+.agst .ag{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--mut)}
+.agst .ag b{color:var(--ink);font-weight:510}
+.agst .yes{background:var(--rise);color:var(--up)}
+.agst .no{background:var(--fall);color:var(--down)}
+.foot{color:var(--mut);font-size:11px;text-align:center;margin:20px 0 8px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.avis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.vcard h3{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline;font-weight:510}
+.vstat{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin:4px 0}
+.vstat b{color:var(--ink);font-weight:510;font-family:"JetBrains Mono",monospace}
 .pins{position:relative;height:150px;overflow:hidden}
 .pins svg{width:100%;height:100%;display:block}
-.ball{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#9fd6b2,#1f9d4d)}
+.ball{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--up)}
 .graph{position:relative;height:150px}
 .graph svg{width:100%;height:100%;display:block}
 .pulse{height:110px;position:relative}.pulse svg{width:100%;height:100%}
 .edge{display:flex;align-items:flex-end;gap:2px;height:74px;margin-top:6px}
-.edge div{flex:1;border-radius:2px 2px 0 0;background:#6090d0}.edge div.neg{background:#b07060}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-@media(max-width:860px){.avis{grid-template-columns:1fr}}
-</style></head><body>
-<div class="top"><div class="wrap">
-  <div class="brand">Factor<span>IA</span> Terminal</div>
+.edge div{flex:1;border-radius:1px 1px 0 0;background:var(--blue);opacity:.75}.edge div.neg{background:var(--mut);opacity:.5}
+#c3dbox canvas{display:block}
+@media(max-width:860px){.grid,.avis{grid-template-columns:1fr}.top .wrap{gap:10px}}
+</style></head><body><div class="top"><div class="wrap">
+  <div class="brand">FactorIA <span>Terminal</span></div>
   <nav class="nav">
     <button class="on" data-t="p">Portafolio</button>
     <button data-t="s">Simulaciones</button>
     <button data-t="a">Alpha</button>
   </nav>
   <div class="spacer"></div>
-  <div class="theme"><button id="tL" title="Claro">☀️</button><button id="tD" title="Oscuro">🌙</button></div>
-  <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#34c1ff);color:#fff;display:grid;place-items:center;font-weight:600">W</div>
+  <div class="theme"><button id="tL" title="Claro">☀</button><button id="tD" title="Oscuro">☾</button></div>
+  <div class="avatar">W</div>
 </div></div>
 
 <div class="pan wrap">
@@ -95,10 +104,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <div class="path">Portafolio · resumen</div>
   <h1>El dinero del proyecto en un vistazo</h1>
   <div class="sub">Cripto en tiempo real (Binance) · bolsa/materias/divisas con retraso ≈15 min · cartera multi-activo con costes reales y rebalanceo mensual.</div>
-  <div class="banner" id="ganado" style="font-size:.98rem">💰 Ganado acumulado (fuera de muestra): pulsa "Simular cartera".</div>
+  <div class="banner" id="ganado" style="font-size:13px">Ganado acumulado (fuera de muestra): pulsa "Simular cartera".</div>
   <div class="card wide">
     <h2>Cartera multi-activo · 7 mercados · rebasada a 100 € (fuera de muestra)</h2>
-    <button class="btn btn-p" onclick="portfolio()">▶ Simular cartera (100 €)</button>
+    <button class="btn btn-p" onclick="portfolio()">Simular cartera (100 €)</button>
     <div class="spinner" id="spP">Calculando cartera…</div>
     <div class="svgbox" id="svgP"></div>
     <div id="outP"></div>
@@ -120,7 +129,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         <div class="fld"><label>Estrategia</label><select id="sStrat" onchange="strat()"><option value="momentum_regime">Momentum + régimen</option><option value="ma_cross">Cruce de medias</option><option value="momentum_vol">Mom + vol</option><option value="buyandhold">Comprar & mantener</option></select></div>
       </div>
       <div id="sParams"></div>
-      <div style="margin-top:10px"><button class="btn btn-p" onclick="simul()">▶ Ejecutar</button></div>
+      <div style="margin-top:12px"><button class="btn btn-p" onclick="simul()">Ejecutar</button></div>
       <div class="spinner" id="spSim"></div>
       <div class="svgbox" id="svgSim"></div>
       <div id="outSim"></div>
@@ -131,7 +140,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         <div class="fld"><label>Generaciones</label><input id="gGens" type="number" value="12"></div>
         <div class="fld"><label>Población</label><input id="gPop" type="number" value="30"></div>
       </div>
-      <div style="margin-top:10px"><button class="btn btn-g" onclick="genetic()">🧬 Optimizar y comparar</button></div>
+      <div style="margin-top:12px"><button class="btn btn-g" onclick="genetic()">Optimizar y comparar</button></div>
       <div class="spinner" id="spG"></div>
       <div class="svgbox" id="svgG"></div>
       <div id="outG"></div>
@@ -159,30 +168,30 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="vstat"><span style="color:var(--up)">Ventaja media +2,4%</span></div></div>
   </div>
   <div class="card wide" style="margin-bottom:16px">
-    <h2>🧿 Constelación 3D · los 8 agentes trabajando <span style="color:var(--mut)">(arrastra y clic para ver quién piensa)</span></h2>
+    <h2>Constelación 3D · los 8 agentes trabajando <span style="color:var(--mut)">(arrastra y clic para ver quién piensa)</span></h2>
     <div style="height:340px;position:relative" id="c3dbox"><div id="c3d"></div>
-      <div style="position:absolute;top:8px;right:14px;font-size:.72rem;color:var(--mut);text-align:right" id="c3dinfo">Haz clic en un agente.</div></div>
+      <div style="position:absolute;top:8px;right:14px;font-size:11px;color:var(--mut);text-align:right;font-family:JetBrains Mono,monospace" id="c3dinfo">Haz clic en un agente.</div></div>
     <div class="vstat" style="margin-top:6px" id="c3dlegend"></div>
   </div>
   <div class="grid">
     <div class="card"><h2>Mirofish · escenarios de futuro</h2>
-      <button class="btn btn-g" onclick="mirofish()">🧠 Generar escenarios (100 €)</button>
+      <button class="btn btn-g" onclick="mirofish()">Generar escenarios (100 €)</button>
       <div class="spinner" id="spM"></div><div id="outM"></div></div>
     <div class="card"><h2>Barrido · cadena de suministro de IA</h2>
-      <button class="btn btn-p" onclick="iasweep()">📡 Barrer chips + materiales</button>
+      <button class="btn btn-p" onclick="iasweep()">Barrer chips + materiales</button>
       <div class="spinner" id="spI"></div><div id="outI"></div></div>
     <div class="card"><h2>Veredicto de los 8 agentes</h2>
       <div class="row">
         <div class="fld"><label>Activo</label><select id="vAsset"><option>BTC</option><option>ETH</option><option>NVDA</option><option>SPY</option><option>GC=F</option><option>CL=F</option><option>SI=F</option></select></div>
-        <button class="btn btn-g" onclick="verdict()">⚖️ Consultar</button></div>
+        <button class="btn btn-g" onclick="verdict()">Consultar</button></div>
       <div class="spinner" id="spV"></div><div id="outV"></div></div>
     <div class="card"><h2>Rotación a cierre (¿merece la pena?)</h2>
-      <button class="btn btn-p" onclick="rollt()">🔁 Simular rotación diaria</button>
+      <button class="btn btn-p" onclick="rollt()">Simular rotación diaria</button>
       <div class="spinner" id="spR"></div><div id="outR"></div></div>
   </div>
 </section>
 
-<div class="foot">FactorIA Terminal · motor real con datos 2019→hoy y costes por mercado · Acceso admin/Admin1973. · No es asesoramiento financiero: los resultados fuera de muestra son los que valen, y el "x10 en una semana" no ha ocurrido nunca en BTC/ETH.</div>
+<div class="foot">FactorIA Terminal · motor real con datos 2019→hoy y costes por mercado · No es asesoramiento financiero: los resultados fuera de muestra son los que valen, y el "x10 en una semana" no ha ocurrido nunca en BTC/ETH.</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -203,7 +212,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 }));
 const setTheme=t=>{document.documentElement.dataset.theme=t;["tL","tD"].forEach(id=>$(id).classList.toggle("on",(!(t==="dark")===(id==="tL"))));try{localStorage.setItem("tf-theme",t);}catch(e){}};
 $("tL").onclick=()=>setTheme("light");$("tD").onclick=()=>setTheme("dark");
-try{setTheme(localStorage.getItem("tf-theme")||"light");}catch(e){setTheme("light");}
+try{setTheme(localStorage.getItem("tf-theme")||"dark");}catch(e){setTheme("dark");}
 
 // grafico
 function drawSVG(id,curves,xlabel){
@@ -211,14 +220,14 @@ function drawSVG(id,curves,xlabel){
   let tmax=0,vmin=Infinity,vmax=-Infinity;
   curves.forEach(c=>c.p.forEach((p,i)=>{if(!i)return;if(i>tmax)tmax=i;vmin=Math.min(vmin,p.eq);vmax=Math.max(vmax,p.eq);}));
   if(vmin===vmax){vmin-=1;vmax+=1;}const vp=(vmax-vmin)*0.08;vmin-=vp;vmax+=vp;
-  const colmap={test:"#0071e3",agg:"#7c5cff",def:"#ff9f0a",bench:"#2ea043",gen:"#ff9f0a"};
+  const colmap={test:"#7170ff",agg:"#828fff",def:"#8a8f98",bench:"#10b981",gen:"#8a8f98"};
   let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block">`;
   s+=`<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}" stroke="var(--grid)"/><line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="var(--grid)"/>`;
-  curves.forEach(c=>{const cs=colmap[c.c]||"#0071e3";let d="";
+  curves.forEach(c=>{const cs=colmap[c.c]||"#7170ff";let d="";
     c.p.forEach((p,i)=>{if(!i)return;const x=pl+iw*(i/tmax),y=pt+ih*(1-(p.eq-vmin)/(vmax-vmin));d+=(d?"L":"M")+x.toFixed(1)+","+y.toFixed(1);});
-    s+=`<path d="${d}" fill="none" stroke="${cs}" stroke-width="2" opacity=".9"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${cs}" stroke-width="1.5"/>`;
     const lp=c.p[c.p.length-1],xx=pl+iw,yy=pt+ih*(1-(lp.eq-vmin)/(vmax-vmin));
-    s+=`<text x="${xx-6}" y="${yy-4}" fill="${cs}" font-size="11" text-anchor="end" font-weight="600">${c.label} ${xfmt(lp.eq)}</text>`;});
+    s+=`<text x="${xx-6}" y="${yy-4}" fill="${cs}" font-size="11" text-anchor="end" font-weight="510" font-family="JetBrains Mono,monospace">${c.label} ${xfmt(lp.eq)}</text>`;});
   s+=`<text x="${pl}" y="${H-pb+16}" fill="var(--mut)" font-size="10">${xlabel||"tramo"}</text></svg>`;
   $("svg"+id).innerHTML=s;
 }
@@ -234,14 +243,14 @@ function metricsHTML(m){const c=m.multiple>=1?"up":"down";
 async function live(){try{const r=await (await fetch("api/live")).json();if(!r||!r.assets)return;
   let h="";for(const[s,a]of Object.entries(r.assets))h+=`<span class="chip">${s} · cierre <b>${a.last_close.toLocaleString("es-ES",{maximumFractionDigits:2})} $</b> ${a.last_date}</span>`;
   h+=`<button class="btn btn-p" style="padding:7px 12px;font-size:.75rem" onclick="refresh()">↻ Binance</button>`;$("live").innerHTML=h;}catch(e){}}
-async function refresh(){const r=await post("api/refresh",{});alert(r.ok?"Datos actualizados ✅":"Error: "+r.error);live();}
+async function refresh(){const r=await post("api/refresh",{});alert(r.ok?"Datos actualizados ":"Error: "+r.error);live();}
 
 async function portfolio(){$("spP").classList.add("show");$("outP").innerHTML="";
   const r=await post("api/portfolio",{capital:100});$("spP").classList.remove("show");
-  if(r.error){$("outP").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(r.error){$("outP").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   drawSVG("P",[{label:"Benchmark",c:"bench",p:r.test.bench.curve},{label:"Agresiva",c:"agg",p:r.test.agg.curve},{label:"Defensiva",c:"def",p:r.test.def.curve}],"2024 → (fuera de muestra) → hoy");
   const gv=r.test.def.final, g=n=>"+"+((gv-100)*n).toFixed(1)+" €";
-  $("ganado").innerHTML=`💰 <b>Ganado</b> (fuera de muestra, perfil Defensiva): <span class="up">${gv} € (+${(gv-100).toFixed(1)} €, +${(gv/100-1)*100>.01?(gv/100-1)*100:0}%)</span> · Agresiva ${r.test.agg.final} € · Benchmark ${r.test.bench.final} €`;
+  $("ganado").innerHTML=`<b>Ganado</b> (fuera de muestra, perfil Defensiva): <span class="up">${gv} € (+${(gv-100).toFixed(1)} €, +${(gv/100-1)*100>.01?(gv/100-1)*100:0}%)</span> · Agresiva ${r.test.agg.final} € · Benchmark ${r.test.bench.final} €`;
   const row=k=>{const v=r.test[k];return `<tr><td>${v.name}</td><td class="num">${v.final} €</td><td class="num ${v.multiple>=1?'up':'down'}">${xfmt(v.multiple)}</td><td class="num">${v.sharpe}</td><td class="num down">${pct(v.maxdd)}</td></tr>`;};
   $("outP").innerHTML=`<table><thead><tr><th>Perfil</th><th class="num">100 € →</th><th class="num">Múltiplo</th><th class="num">Sharpe</th><th class="num">Max DD</th></tr></thead><tbody>${row("bench")}${row("agg")}${row("def")}</tbody></table>
   <div class="sub" style="margin-top:8px">7 activos · costes reales · rebalanceo mensual · ${r.to} · ${r.elapsed_ms} ms</div>`;}
@@ -252,25 +261,25 @@ function readParams(){const d=DEFAULTS[$("sStrat").value];if(!d)return{};const o
 async function simul(){$("spSim").classList.add("show");$("outSim").innerHTML="";
   const r=await post("api/simulate",{asset:$("sAsset").value,capital:+$("sCap").value||100,split:$("sSplit").value,strategy:$("sStrat").value,params:readParams()});
   $("spSim").classList.remove("show");
-  if(r.error){$("outSim").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(r.error){$("outSim").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   drawSVG("Sim",[{label:$("sAsset").value+" · "+($("sStrat").value==="buyandhold"?"Buy&Hold":r.strategy),c:"bench",p:r.sim.curve}]);
   $("outSim").innerHTML=metricsHTML(r.sim);}
 async function genetic(){$("spG").classList.add("show");$("outG").innerHTML="";
   const r=await post("api/genetic",{asset:$("sAsset").value,capital:+$("sCap").value||100,population:+$("gPop").value||30,generations:+$("gGens").value||12});
   $("spG").classList.remove("show");
-  if(r.error){$("outG").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(r.error){$("outG").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   const top=r.top.slice().sort((a,b)=>b.test.sharpe-a.test.sharpe),be=r.benchmark.test;
   let rows=top.map((t,i)=>`<tr class="${i?"":"best"}"><td>${i+1}</td><td>${t.strategy_name}</td><td style="color:var(--mut)">${JSON.stringify(t.params)}</td><td class="num">${xfmt(t.train.multiple)}</td><td class="num ${t.test.multiple>=1?'up':'down'}">${xfmt(t.test.multiple)}</td><td class="num">${t.test.sharpe}</td><td class="num down">${pct(t.test.maxdd)}</td></tr>`).join("");
   rows+=`<tr><td>—</td><td><b>Comprar & Mantener</b></td><td>—</td><td class="num">${xfmt(r.benchmark.train.multiple)}</td><td class="num ${be.multiple>=1?'up':'down'}">${xfmt(be.multiple)}</td><td class="num">${be.sharpe}</td><td class="num down">${pct(be.maxdd)}</td></tr>`;
   drawSVG("G",[{label:"Mejor genética",c:"bench",p:top[0].test.curve},{label:"Buy & Hold",c:"agg",p:be.curve}]);
   $("outG").innerHTML=`<table><thead><tr><th>#</th><th>Estrategia</th><th>Parámetros</th><th class="num">Train x</th><th class="num">Test x</th><th class="num">Sharpe</th><th class="num">DD</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="banner" style="margin-top:12px">⚠️ La <b>Test</b> es la verdad: la genética selecciona en Train (luce x7-16) y fuera de muestra cae a x1.1-1.5. Nunca decidas con Train. · ${r.elapsed_ms} ms</div>`;}
+  <div class="banner" style="margin-top:12px">La <b>Test</b> es la verdad: la genética selecciona en Train (luce x7-16) y fuera de muestra cae a x1.1-1.5. Nunca decidas con Train. · ${r.elapsed_ms} ms</div>`;}
 
 async function mirofish(){$("spM").classList.add("show");$("outM").innerHTML="";
   const r=await post("api/scenarios",{capital:100});$("spM").classList.remove("show");
-  if(r.error){$("outM").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(r.error){$("outM").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   const c=r.chosen||{};
-  let s=`<div class="banner">🎯 <b>Escenario a ejecutar: ${c.asset||"—"}</b> (${c.market||""}) · prob↑ ${(c.prob_up*100).toFixed(0)}%
+  let s=`<div class="banner"><b>Escenario a ejecutar: ${c.asset||"—"}</b> (${c.market||""}) · prob↑ ${(c.prob_up*100).toFixed(0)}%
   <br/>Precio ${c.price} · objetivo <b>${c.target}</b> · stop <b>${c.stop}</b> · 100 € a 7d ≈ <b>${c.expect_7d} €</b></div>`;
   if(c.scenarios_7d)s+=`<table><thead><tr><th>Escenario</th><th class="num">Prob</th><th class="num">Ruta 7d</th><th class="num">100 €</th></tr></thead><tbody>`+c.scenarios_7d.map(x=>`<tr><td>${x.nombre}</td><td class="num">${(x.prob*100).toFixed(0)}%</td><td class="num ${x.ruta>=0?'up':'down'}">${(x.ruta*100).toFixed(1)}%</td><td class="num">${x["100e"]} €</td></tr>`).join("")+`</tbody></table>`;
   s+=`<table style="margin-top:10px"><thead><tr><th>Activo</th><th>Mercado</th><th class="num">Prob↑</th><th class="num">Score</th></tr></thead><tbody>`;
@@ -279,25 +288,25 @@ async function mirofish(){$("spM").classList.add("show");$("outM").innerHTML="";
 async function iasweep(){$("spI").classList.add("show");$("outI").innerHTML="";
   let r;try{r=await (await fetch("api/ia")).json();}catch(e){r={error:String(e)};}
   $("spI").classList.remove("show");
-  if(!r.assets){$("outI").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(!r.assets){$("outI").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   const a=r.assets.slice().sort((x,y)=>y.upside-x.upside);
   $("outI").innerHTML=`<table><thead><tr><th>Activo</th><th>Qué es</th><th>Estado</th><th class="num">12m</th><th class="num">Dist máx</th><th class="num">RSI</th></tr></thead><tbody>`+
   a.map(x=>`<tr><td><b>${x.asset}</b></td><td style="color:var(--mut)">${x.hold}</td><td>${x.state}</td><td class="num ${x.chg12m>=0?'up':'down'}">${(x.chg12m*100).toFixed(1)}%</td><td class="num down">${(x.dist_high*100).toFixed(1)}%</td><td class="num">${x.rsi}</td></tr>`).join("")+`</tbody></table>
   <div class="sub" style="margin-top:8px">Cadena de suministro IA (chips + materiales). Casi todo el complejo está en corrección/sobrevendido — verifica antes de entrar.</div>`;}
 async function verdict(){$("spV").classList.add("show");$("outV").innerHTML="";
   const r=await post("api/verdict",{asset:$("vAsset").value,capital:100});$("spV").classList.remove("show");
-  if(r.error){$("outV").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(r.error){$("outV").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   const cls=r.verdict&&r.verdict.startsWith("ENTRAR")?"up":"down";
-  $("outV").innerHTML=`<div class="banner">⚖️ <b>${r.asset}</b> a ${r.price} · Veredicto <b class="${cls}">${r.verdict}</b> · a favor ${r.yes} / en contra ${r.no}
+  $("outV").innerHTML=`<div class="banner"><b>${r.asset}</b> a ${r.price} · Veredicto <b class="${cls}">${r.verdict}</b> · a favor ${r.yes} / en contra ${r.no}
   <br/>Entrar ${r.entry} · objetivo ${r.target} · stop ${r.stop}</div>
   <div class="agst">`+r.agents.map(a=>`<span class="ag ${a.voto===1?'yes':(a.voto===-1?'no':'')}"><b>${a.icon} ${a.nombre}</b>: ${a.stancia}</span>`).join("")+`</div>
   <div class="sub" style="margin-top:10px">`+r.agents.map(a=>`<b>${a.icon} ${a.nombre}</b> — ${a.razon}<br/>`).join("")+`</div>`;}
 async function rollt(){$("spR").classList.add("show");$("outR").innerHTML="";
   const r=await post("api/rotate",{capital:100});$("spR").classList.remove("show");
-  if(r.error){$("outR").innerHTML=`<div class="banner">❌ ${r.error}</div>`;return;}
+  if(r.error){$("outR").innerHTML=`<div class="banner">${r.error}</div>`;return;}
   const picks=Object.entries(r.picks||{}).map(([k,v])=>`${k}:${v}`).join(" · ");
   $("outR").innerHTML=`<div class="svgbox" id="svgR"></div>
-  <div class="banner">🔁 <b>100 € → ${r.final} €</b> (${xfmt(r.multiple)} · Sharpe ${r.sharpe} · DD ${pct(r.maxdd)})
+  <div class="banner"><b>100 € → ${r.final} €</b> (${xfmt(r.multiple)} · Sharpe ${r.sharpe} · DD ${pct(r.maxdd)})
   Perseguir el mejor momentum cada cierre con costes <b>pierde</b>. Elegido: ${picks}. Esto es lo que la plataforma te enseña a no hacer.</div>`;
   if(r.curve&&r.curve.length)drawSVG("R",[{label:"Rotación diaria",c:"agg",p:r.curve}],"2024 → hoy");}
 
@@ -312,7 +321,7 @@ function dropBall(){let idx=4;for(let i=0;i<8;i++){idx+=Math.random()<0.56?0.5:-
   if(document.getElementById("vpins").children.length>220)document.getElementById("vpins").innerHTML="";
   document.getElementById("vballs").textContent=total;
   document.getElementById("vacierto").textContent="Acierto "+(gCatchers.slice(4).reduce((a,b)=>a+b,0)/total*100).toFixed(1)+"% (verde)";}
-function drawMirofish(){const s=document.getElementById("vgraphSvg"),cx=250,cy=72,R=48;let h="";const cols=["#2ea043","#e0442e","#0071e3"];
+function drawMirofish(){const s=document.getElementById("vgraphSvg"),cx=250,cy=72,R=48;let h="";const cols=["#10b981","#6b6f76","#7170ff"];
   for(let i=0;i<50;i++){const a=i/50*Math.PI*2+Math.random()*.3,r=R+rnd(-15,15),t=Math.random()<.5?0:(Math.random()<.5?1:2);
     h+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="${rnd(2.5,5.5).toFixed(1)}" fill="${cols[t]}" opacity=".85"/>`;}
   s.innerHTML=h;document.getElementById("vconf").textContent=(91+Math.random()*1.6).toFixed(1)+"%";
@@ -326,14 +335,14 @@ async function refreshBTC(){try{const r=await (await fetch("api/live")).json();i
 
 // ---------- constelacion 3D (three.js) ----------
 const AGENTS=[
- {n:"Investigador",r:"contexto y datos",s:"analiza",c:0x2ea043},
- {n:"Técnico",r:"momentum / régimen",s:"evalúa",c:0x0a84ff},
- {n:"Predictor ML",r:"modelos históricos",s:"predice",c:0xbf5af2},
- {n:"Noticias",r:"sentimiento",s:"lee",c:0xff9f0a},
- {n:"Examinador (Juez)",r:"grilla y valida",s:"juzga",c:0x00d9d9},
- {n:"Crítico",r:"abogado del diablo",s:"cuestiona",c:0xff453a},
- {n:"Riesgo",r:"reglas deterministas",s:"aprueba/bloquea",c:0x30d158},
- {n:"Ejecutor",r:"modo papel",s:"ordena",c:0x636366}];
+ {n:"Investigador",r:"contexto y datos",s:"analiza",c:0x10b981},
+ {n:"Técnico",r:"momentum / régimen",s:"evalúa",c:0x7170ff},
+ {n:"Predictor ML",r:"modelos históricos",s:"predice",c:0x828fff},
+ {n:"Noticias",r:"sentimiento",s:"lee",c:0xc9a227},
+ {n:"Examinador (Juez)",r:"grilla y valida",s:"juzga",c:0x5e6ad2},
+ {n:"Crítico",r:"abogado del diablo",s:"cuestiona",c:0xe5484d},
+ {n:"Riesgo",r:"reglas deterministas",s:"aprueba/bloquea",c:0x34d399},
+ {n:"Ejecutor",r:"modo papel",s:"ordena",c:0x8a8f98}];
 function buildConstellation(){
   const box=document.getElementById("c3d");
   if(!window.THREE||!box){document.getElementById("c3dinfo").textContent="3D no disponible (sin THREE)";return;}
@@ -342,7 +351,7 @@ function buildConstellation(){
   const camera=new THREE.PerspectiveCamera(50,W/H,0.1,100);camera.position.set(0,2.4,7.4);camera.lookAt(0,0,0);
   const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setSize(W,H);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
   box.appendChild(renderer.domElement);
-  const core=new THREE.Mesh(new THREE.SphereGeometry(0.42,40,40),new THREE.MeshStandardMaterial({color:0x111827,emissive:0x0071e3,emissiveIntensity:.55,metalness:.6,roughness:.25}));
+  const core=new THREE.Mesh(new THREE.SphereGeometry(0.42,40,40),new THREE.MeshStandardMaterial({color:0x0f1011,emissive:0x5e6ad2,emissiveIntensity:.55,metalness:.6,roughness:.25}));
   scene.add(core);
   scene.add(new THREE.AmbientLight(0xffffff,.75));scene.add(new THREE.PointLight(0xffffff,1,14));
   const group=new THREE.Group();scene.add(group);
